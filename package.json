@@ -1,0 +1,27 @@
+{
+  "name": "genesis-portfolio",
+  "version": "1.0.0",
+  "description": "Genesis — Full-Stack Developer Portfolio (vanilla HTML/CSS/JS SPA)",
+  "private": true,
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "lint": "npx stylelint 'css/**/*.css' && npx eslint 'js/**/*.js'",
+    "format": "npx prettier --write '**/*.{html,css,js,md,json}'"
+  },
+  "keywords": [
+    "portfolio",
+    "full-stack",
+    "developer",
+    "vanilla-js",
+    "spa",
+    "responsive"
+  ],
+  "author": "Genesis <gabiola.genesis@gmail.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "prettier": "^3.0.0",
+    "stylelint": "^16.0.0",
+    "eslint": "^8.0.0"
+  }
+}

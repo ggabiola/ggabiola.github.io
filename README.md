@@ -29,6 +29,8 @@ genesis-portfolio/
 │   └── style.css       # All styles (dark/light themes, responsive)
 ├── js/
 │   └── app.js          # Application logic (vanilla JS)
+├── tests/
+│   └── portfolio.spec.js  # Browser tests (Playwright)
 ├── LICENSE             # MIT License
 ├── README.md           # This file
 └── .gitignore          # Git ignore rules
@@ -56,7 +58,17 @@ python -m http.server 8000
 # Then visit http://localhost:8000
 ```
 
-No `npm install` or build step required.
+No `npm install` or build step required to run the site.
+
+## 🧪 Tests
+
+The browser tests use Playwright, a development-only dependency. They need Node.js and Python 3.
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
 
 ## 📬 Contact
 

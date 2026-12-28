@@ -7,7 +7,8 @@
     "start": "python -m http.server 8000",
     "dev": "python -m http.server 8000",
     "lint": "npx stylelint 'css/**/*.css' && npx eslint 'js/**/*.js'",
-    "format": "npx prettier --write '**/*.{html,css,js,md,json}'"
+    "format": "npx prettier --write '**/*.{html,css,js,md,json}'",
+    "test": "playwright test"
   },
   "keywords": [
     "portfolio",
@@ -20,8 +21,9 @@
   "author": "Genesis <gabiola.genesis@gmail.com>",
   "license": "MIT",
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "eslint": "^8.0.0",
     "prettier": "^3.0.0",
-    "stylelint": "^16.0.0",
-    "eslint": "^8.0.0"
+    "stylelint": "^16.0.0"
   }
 }

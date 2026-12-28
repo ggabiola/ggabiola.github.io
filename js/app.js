@@ -165,27 +165,28 @@
   // ------------------------------------------------------------------
   let menuOpen = false;
 
-  els.navToggle.addEventListener("click", () => {
-    menuOpen = !menuOpen;
-    els.navToggle.setAttribute("aria-expanded", String(menuOpen));
-    els.navMenu.classList.toggle("open", menuOpen);
+  function setMenuOpen(open) {
+    menuOpen = open;
+    els.navToggle.setAttribute("aria-expanded", String(open));
+    els.navMenu.classList.toggle("open", open);
     // Animate hamburger bars
-    const bars = els.navToggle.querySelectorAll(".nav-toggle-bar");
-    bars.forEach((bar, i) => {
-      bar.classList.toggle("open", menuOpen);
-    });
-  });
+    els.navToggle
+      .querySelectorAll(".nav-toggle-bar")
+      .forEach((bar) => bar.classList.toggle("open", open));
+  }
+
+  els.navToggle.addEventListener("click", () => setMenuOpen(!menuOpen));
 
   // Close menu when clicking a link
   els.navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      menuOpen = false;
-      els.navToggle.setAttribute("aria-expanded", "false");
-      els.navMenu.classList.remove("open");
-      els.navToggle
-        .querySelectorAll(".nav-toggle-bar")
-        .forEach((bar) => bar.classList.remove("open"));
-    });
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuOpen) {
+      setMenuOpen(false);
+      els.navToggle.focus();
+    }
   });
 
   // ------------------------------------------------------------------
@@ -222,7 +223,8 @@
         e.preventDefault();
         const target = document.querySelector(href);
         if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          // CSS scroll-behavior decides whether this is animated
+          target.scrollIntoView({ block: "start" });
           // Push state for a SPA-like feel without breaking the back button
           history.pushState(null, "", href);
         }

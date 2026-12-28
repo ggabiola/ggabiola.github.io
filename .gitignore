@@ -39,3 +39,7 @@ logs/
 .cache/
 .temp/
 tmp/
+
+# Tests
+test-results/
+playwright-report/

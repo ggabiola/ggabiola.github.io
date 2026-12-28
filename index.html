@@ -178,8 +178,13 @@
               <li><span class="check">✓</span> Open source contributor</li>
             </ul>
             <div class="about-links">
-              <a href="#" class="btn btn-outline btn-sm">Download Resume</a>
-              <a href="#" class="btn btn-outline btn-sm">LinkedIn</a>
+              <a
+                href="https://linkedin.com/in/gbgabiola"
+                class="btn btn-outline btn-sm"
+                target="_blank"
+                rel="noopener"
+                >LinkedIn</a
+              >
             </div>
           </div>
         </div>
@@ -328,7 +333,13 @@
                 <span class="contact-icon">✉️</span>
                 <div>
                   <strong>Email</strong>
-                  <span>gabiola.genesis@gmail.com</span>
+                  <span
+                    ><a
+                      href="mailto:gabiola.genesis@gmail.com"
+                      id="contact-email"
+                      >gabiola.genesis@gmail.com</a
+                    ></span
+                  >
                 </div>
               </div>
               <div class="contact-item">
@@ -342,7 +353,11 @@
                 <span class="contact-icon">🔗</span>
                 <div>
                   <strong>Portfolio</strong>
-                  <span>genesis.dev</span>
+                  <span
+                    ><a href="https://ggabiola.github.io/"
+                      >ggabiola.github.io</a
+                    ></span
+                  >
                 </div>
               </div>
             </div>
@@ -365,7 +380,7 @@
               >
               <a
                 href="https://linkedin.com/in/gbgabiola"
-                aria-label="Twitter"
+                aria-label="LinkedIn"
                 class="social-link"
                 target="_blank"
                 rel="noopener"
@@ -381,6 +396,7 @@
                 id="name"
                 name="name"
                 required
+                aria-describedby="name-error"
                 placeholder="Your name"
               />
               <span class="form-error" id="name-error"></span>
@@ -392,6 +408,7 @@
                 id="email"
                 name="email"
                 required
+                aria-describedby="email-error"
                 placeholder="you@example.com"
               />
               <span class="form-error" id="email-error"></span>
@@ -403,6 +420,7 @@
                 id="subject"
                 name="subject"
                 required
+                aria-describedby="subject-error"
                 placeholder="How can I help?"
               />
               <span class="form-error" id="subject-error"></span>
@@ -414,12 +432,13 @@
                 name="message"
                 rows="5"
                 required
+                aria-describedby="message-error"
                 placeholder="Tell me about your project..."
               ></textarea>
               <span class="form-error" id="message-error"></span>
             </div>
             <button type="submit" class="btn btn-primary btn-full">
-              Send message
+              Open in email app
             </button>
             <div
               class="form-status"

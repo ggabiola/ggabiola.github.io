@@ -15,7 +15,7 @@ I build accessible, performant web applications and turn complex problems into s
 - **Responsive design** — mobile-first with collapsible hamburger menu
 - **Project filtering** — All / Web / Mobile / Open Source
 - **Project detail modal** — accessible modal with tech stack and links
-- **Contact form** — client-side validation with success/error status
+- **Contact form** — validates input, then opens a pre-filled message in the visitor's email app
 - **Reveal-on-scroll animations** — via Intersection Observer
 - **Accessibility focused** — skip-to-content link, ARIA attributes, semantic HTML, WCAG-friendly contrast
 - **Zero dependencies** — vanilla HTML/CSS/JS, runs anywhere
@@ -23,7 +23,7 @@ I build accessible, performant web applications and turn complex problems into s
 ## 📁 Project Structure
 
 ```
-genesis-portfolio/
+ggabiola.github.io/
 ├── index.html          # Main SPA (all sections: Home, About, Skills, Projects, Contact)
 ├── css/
 │   └── style.css       # All styles (dark/light themes, responsive)
@@ -48,8 +48,8 @@ genesis-portfolio/
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/genesis-portfolio.git
-cd genesis-portfolio
+git clone https://github.com/ggabiola/ggabiola.github.io.git
+cd ggabiola.github.io
 
 # Open in your browser
 # Option 1: Double-click index.html
@@ -74,7 +74,7 @@ npm test
 
 - **Email:** gabiola.genesis@gmail.com
 - **Location:** Philippines
-- **Portfolio:** genesis.dev
+- **Portfolio:** [ggabiola.github.io](https://ggabiola.github.io/)
 
 ## 📄 License
 

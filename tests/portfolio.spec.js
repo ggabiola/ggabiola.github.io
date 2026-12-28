@@ -53,7 +53,10 @@ for (const theme of ["light", "dark"]) {
   test(`navbar text is readable in the ${theme} theme`, async ({ page }) => {
     await open(page, { theme });
     for (const selector of [".nav-logo", '.nav-link[data-section="about"]']) {
-      expect(await navbarContrast(page, selector)).toBeGreaterThanOrEqual(4.5);
+      // The navbar background fades in when the theme is applied.
+      await expect
+        .poll(() => navbarContrast(page, selector))
+        .toBeGreaterThanOrEqual(4.5);
     }
   });
 }
@@ -155,3 +158,89 @@ test("reduced motion shows content without scrolling effects", async ({
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
   await expect(page.locator(".contact-form")).toHaveCSS("opacity", "1");
 });
+
+test("contact form prepares an email and keeps the message", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByLabel("Name").fill("Ana & Ben");
+  await page.getByLabel("Email", { exact: true }).fill("ana@example.com");
+  await page.getByLabel("Subject").fill("Hello? #1");
+  await page.getByLabel("Message").fill("First line\nSecond & last");
+  await page.locator('#contact-form button[type="submit"]').click();
+
+  const status = page.locator("#form-status");
+  await expect(status).toContainText("email app");
+  await expect(status).not.toContainText("has been sent");
+
+  const url = new URL(await status.locator("a").getAttribute("href"));
+  expect(url.protocol).toBe("mailto:");
+  expect(url.pathname).toBe(await page.locator("#contact-email").innerText());
+  const query = Object.fromEntries(
+    url.search
+      .slice(1)
+      .split("&")
+      .map((pair) => pair.split("=").map(decodeURIComponent)),
+  );
+  expect(query).toEqual({
+    subject: "Hello? #1",
+    body: "First line\r\nSecond & last\r\n\r\nAna & Ben\r\nana@example.com",
+  });
+  await expect(page.getByLabel("Message")).toHaveValue(
+    "First line\nSecond & last",
+  );
+});
+
+test("contact form errors name the field and are announced with it", async ({
+  page,
+}) => {
+  await open(page);
+  await page.locator('#contact-form button[type="submit"]').click();
+  for (const label of ["Name", "Email", "Subject", "Message"]) {
+    const field = page.getByLabel(label, { exact: true });
+    await expect(field).toHaveAttribute("aria-invalid", "true");
+    await expect(field).toHaveAccessibleDescription(`${label} is required.`);
+  }
+  await expect(page.locator("#form-status a")).toHaveCount(0);
+});
+
+test("page has no placeholder links", async ({ page }) => {
+  await open(page);
+  await expect(page.locator(".project-card")).toHaveCount(6);
+  await expect(page.locator('main a[href="#"]')).toHaveCount(0);
+
+  await page.locator(".view-btn").first().click();
+  await expect(page.locator(".modal")).toBeVisible();
+  await expect(page.locator('.modal a[href="#"]')).toHaveCount(0);
+});
+
+test("social links are labelled with their own names", async ({ page }) => {
+  await open(page);
+  for (const name of ["GitHub", "Twitter", "LinkedIn"]) {
+    await expect(
+      page.locator(".socials").getByRole("link", { name, exact: true }),
+    ).toHaveCount(1);
+  }
+});
+
+for (const close of ["Escape", "button"]) {
+  test(`project dialog manages focus when closed by ${close}`, async ({
+    page,
+  }) => {
+    await open(page);
+    const trigger = page.locator(".view-btn").nth(1);
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: "FinanceMate" });
+    const closeButton = dialog.getByRole("button", { name: "Close modal" });
+    await expect(closeButton).toBeFocused();
+
+    // Nothing behind the dialog can take focus.
+    await page.locator("#theme-toggle").evaluate((el) => el.focus());
+    await expect(page.locator("#theme-toggle")).not.toBeFocused();
+
+    if (close === "Escape") await page.keyboard.press("Escape");
+    else await closeButton.click();
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+}

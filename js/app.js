@@ -12,6 +12,7 @@
     theme: localStorage.getItem("theme") || "dark",
     activeSection: "home",
     filter: "all",
+    // Set `link` (live demo) or `source` to a URL to show its button.
     projects: [
       {
         id: 1,
@@ -29,9 +30,9 @@
           "Tailwind CSS",
         ],
         image:
-          "https://images.unsplash.com/photo-1460925895917-afdbe82cd2c6?q=80&w=1000&auto=format&fit=crop",
-        link: "#",
-        source: "#",
+          "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1000&auto=format&fit=crop",
+        link: null,
+        source: null,
       },
       {
         id: 2,
@@ -50,8 +51,8 @@
         ],
         image:
           "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop",
-        link: "#",
-        source: "#",
+        link: null,
+        source: null,
       },
       {
         id: 3,
@@ -63,8 +64,8 @@
         tech: ["React Native", "TypeScript", "Expo", "Realm", "Maps SDK"],
         image:
           "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1000&auto=format&fit=crop",
-        link: "#",
-        source: "#",
+        link: null,
+        source: null,
       },
       {
         id: 4,
@@ -76,8 +77,8 @@
         tech: ["Node.js", "TypeScript", "jsdom", "axe-core", "CLI"],
         image:
           "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop",
-        link: "#",
-        source: "#",
+        link: null,
+        source: null,
       },
       {
         id: 5,
@@ -88,9 +89,9 @@
           "Headless e-commerce storefront built with Next.js and Shopify's Storefront API. Features ISR, dynamic cart, and checkout flow with < 1s LCP.",
         tech: ["Next.js", "Shopify API", "TypeScript", "Stripe", "Vercel"],
         image:
-          "https://images.unsplash.com/photo-1556742044-3c52d6e88465?q=80&w=1000&auto=format&fit=crop",
-        link: "#",
-        source: "#",
+          "https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1000&auto=format&fit=crop",
+        link: null,
+        source: null,
       },
       {
         id: 6,
@@ -101,9 +102,9 @@
           "Privacy-focused clipboard manager browser extension with end-to-end encryption, history search, and cross-device sync. Available for Chrome and Firefox.",
         tech: ["JavaScript", "WebExtensions", "IndexedDB", "Web Crypto API"],
         image:
-          "https://images.unsplash.com/photo-1531267351871-746927e30b68?q=80&w=1000&auto=format&fit=crop",
-        link: "#",
-        source: "#",
+          "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=1000&auto=format&fit=crop",
+        link: null,
+        source: null,
       },
     ],
   };
@@ -122,6 +123,7 @@
     filterBtns: document.querySelectorAll(".filter-btn"),
     contactForm: document.getElementById("contact-form"),
     formStatus: document.getElementById("form-status"),
+    contactEmail: document.getElementById("contact-email"),
     year: document.getElementById("year"),
   };
 
@@ -258,7 +260,7 @@
           </div>
           <div class="project-actions">
             <button class="btn btn-outline view-btn" data-id="${project.id}">View details</button>
-            <a href="${project.source}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Source</a>
+            ${project.source ? `<a href="${project.source}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Source</a>` : ""}
           </div>
         `;
         fragment.appendChild(card);
@@ -288,9 +290,7 @@
   // ------------------------------------------------------------------
   // Project modal (detail view)
   // ------------------------------------------------------------------
-  let modal = null;
-
-  function openProject(id) {
+  function openProject(id, trigger) {
     const project = state.projects.find((p) => p.id === Number(id));
     if (!project) return;
 
@@ -314,53 +314,63 @@
             ${project.tech.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}
           </div>
         </div>
-        <div class="modal-footer">
+        ${
+          project.link || project.source
+            ? `<div class="modal-footer">
           ${project.link ? `<a href="${project.link}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Live demo</a>` : ""}
-          <a href="${project.source}" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View source</a>
-        </div>
+          ${project.source ? `<a href="${project.source}" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View source</a>` : ""}
+        </div>`
+            : ""
+        }
       </div>
     `;
+
+    // Keep focus and assistive technology inside the dialog
+    const background = document.querySelectorAll(
+      "body > nav, body > main, body > footer",
+    );
+    const setBackgroundInert = (inert) =>
+      background.forEach((el) => (el.inert = inert));
+
+    const closeButton = overlay.querySelector(".modal-close");
+
+    const closeModal = () => {
+      document.removeEventListener("keydown", onKey);
+      setBackgroundInert(false);
+      document.body.style.overflow = "";
+      trigger.focus();
+      overlay.inert = true;
+      overlay.addEventListener("transitionend", (e) => {
+        if (e.target === overlay) overlay.remove();
+      });
+      overlay.classList.remove("open");
+    };
+
+    const onKey = (e) => {
+      if (e.key === "Escape") closeModal();
+    };
+
+    closeButton.addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+    document.addEventListener("keydown", onKey);
 
     document.body.appendChild(overlay);
     // Prevent body scroll
     document.body.style.overflow = "hidden";
+    setBackgroundInert(true);
+    closeButton.focus();
 
-    // Force reflow then open
-    requestAnimationFrame(() => overlay.classList.add("open"));
-
-    const closeModal = () => {
-      overlay.classList.remove("open");
-      overlay.addEventListener(
-        "transitionend",
-        () => {
-          overlay.remove();
-          document.body.style.overflow = "";
-          modal = null;
-        },
-        { once: true },
-      );
-    };
-
-    overlay.querySelector(".modal-close").addEventListener("click", closeModal);
-    overlay.addEventListener("click", (e) => {
-      if (e.target === overlay) closeModal();
-    });
-    // Escape key
-    const onKey = (e) => {
-      if (e.key === "Escape") {
-        closeModal();
-        document.removeEventListener("keydown", onKey);
-      }
-    };
-    document.addEventListener("keydown", onKey);
-
-    modal = overlay;
+    // Force reflow so the opening transition runs, then open
+    overlay.getBoundingClientRect();
+    overlay.classList.add("open");
   }
 
   els.projectGrid.addEventListener("click", (e) => {
     const btn = e.target.closest(".view-btn");
     if (btn) {
-      openProject(btn.dataset.id);
+      openProject(btn.dataset.id, btn);
     }
   });
 
@@ -383,7 +393,7 @@
       const input = form.elements[field];
       const errorEl = document.getElementById(`${field}-error`);
       if (!input.value.trim()) {
-        errorEl.textContent = `${input.placeholder || field} is required.`;
+        errorEl.textContent = `${input.labels[0].textContent.trim()} is required.`;
         input.setAttribute("aria-invalid", "true");
         valid = false;
       } else if (
@@ -402,6 +412,16 @@
     return valid;
   }
 
+  // The site has no backend, so the visitor sends the message themselves.
+  function buildMailto(form) {
+    const value = (field) => form.elements[field].value.trim();
+    const body = [value("message"), "", value("name"), value("email")]
+      .join("\n")
+      .replace(/\r?\n/g, "\r\n");
+    const address = els.contactEmail.textContent.trim();
+    return `mailto:${address}?subject=${encodeURIComponent(value("subject"))}&body=${encodeURIComponent(body)}`;
+  }
+
   els.contactForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -410,18 +430,18 @@
       return;
     }
 
-    const btn = els.contactForm.querySelector('button[type="submit"]');
-    const originalText = btn.textContent;
-    btn.textContent = "Sending…";
-    btn.disabled = true;
+    const mailto = buildMailto(els.contactForm);
+    const address = els.contactEmail.textContent.trim();
+    showStatus(
+      "Your email app should open with your message ready to send. If it doesn't, write to ",
+      "success",
+    );
+    const fallback = document.createElement("a");
+    fallback.href = mailto;
+    fallback.textContent = address;
+    els.formStatus.append(fallback, ".");
 
-    // Simulate an API request (replace with real endpoint)
-    setTimeout(() => {
-      showStatus("Thanks! Your message has been sent.", "success");
-      els.contactForm.reset();
-      btn.textContent = originalText;
-      btn.disabled = false;
-    }, 1200);
+    window.location.href = mailto;
   });
 
   // Real-time error clearing on input

@@ -214,12 +214,19 @@ test("page has no placeholder links", async ({ page }) => {
   await expect(page.locator('.modal a[href="#"]')).toHaveCount(0);
 });
 
-test("social links are labelled with their own names", async ({ page }) => {
+test("social links are labelled and open the right profiles", async ({
+  page,
+}) => {
   await open(page);
-  for (const name of ["GitHub", "Twitter", "LinkedIn"]) {
+  const profiles = {
+    GitHub: "https://github.com/ggabiola",
+    Twitter: "https://x.com/gbgabiola",
+    LinkedIn: "https://linkedin.com/in/gbgabiola",
+  };
+  for (const [name, url] of Object.entries(profiles)) {
     await expect(
       page.locator(".socials").getByRole("link", { name, exact: true }),
-    ).toHaveCount(1);
+    ).toHaveAttribute("href", url);
   }
 });
 

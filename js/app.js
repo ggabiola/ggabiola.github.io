@@ -60,7 +60,7 @@
         category: "mobile",
         badge: "React Native",
         description:
-          "Cross-platform fitness tracking mobile app with GPS route mapping, workout logging, and progress charts. Published on iOS and Android with offline-first data sync.",
+          "Cross-platform fitness tracking mobile app with GPS route mapping, workout logging, and progress charts. Designed for iOS and Android with offline-first data sync.",
         tech: ["React Native", "TypeScript", "Expo", "Realm", "Maps SDK"],
         image:
           "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1000&auto=format&fit=crop",
@@ -73,7 +73,7 @@
         category: "open-source",
         badge: "CLI · Open Source",
         description:
-          "An open-source accessibility linting CLI that scans HTML for WCAG 2.1 AA violations and provides auto-fix suggestions. 1.2k+ stars on GitHub.",
+          "An open-source accessibility linting CLI that scans HTML for WCAG 2.1 AA violations and provides auto-fix suggestions.",
         tech: ["Node.js", "TypeScript", "jsdom", "axe-core", "CLI"],
         image:
           "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop",
@@ -86,7 +86,7 @@
         category: "web",
         badge: "Shopify · Headless",
         description:
-          "Headless e-commerce storefront built with Next.js and Shopify's Storefront API. Features ISR, dynamic cart, and checkout flow with < 1s LCP.",
+          "Headless e-commerce storefront built with Next.js and Shopify's Storefront API. Features ISR, a dynamic cart, and a checkout flow.",
         tech: ["Next.js", "Shopify API", "TypeScript", "Stripe", "Vercel"],
         image:
           "https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1000&auto=format&fit=crop",
@@ -99,7 +99,7 @@
         category: "open-source",
         badge: "Browser Extension",
         description:
-          "Privacy-focused clipboard manager browser extension with end-to-end encryption, history search, and cross-device sync. Available for Chrome and Firefox.",
+          "Privacy-focused clipboard manager browser extension with end-to-end encryption, history search, and cross-device sync. Designed for Chrome and Firefox.",
         tech: ["JavaScript", "WebExtensions", "IndexedDB", "Web Crypto API"],
         image:
           "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=1000&auto=format&fit=crop",
